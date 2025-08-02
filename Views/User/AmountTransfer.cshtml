@@ -1,0 +1,381 @@
+﻿@model E_BANK.Database.tb_Transaction
+
+@{
+    ViewBag.Title = "AmountTransfer";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<h2>Amount Transaction</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_Date, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_Date, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_Date, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_Amount, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_Amount, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_Amount, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_Type, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_Type, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_Type, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_Remarks, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_Remarks, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_Remarks, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_AccNo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_AccNo, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_AccNo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_Name, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_Name, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_Name, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_Bank, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_Bank, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_Bank, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_Branch, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_Branch, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_Branch, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_Bank_Address, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_Bank_Address, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_Bank_Address, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_Sort_Code, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_Sort_Code, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_Sort_Code, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_Swift_Code, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_Swift_Code, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_Swift_Code, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Transaction_To_IBAN_No, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Transaction_To_IBAN_No, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Transaction_To_IBAN_No, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.CustomerID, "CustomerID", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownList("CustomerID", null, htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.CustomerID, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+
+        @*<div class="form-group">
+                @Html.LabelFor(model => model.AccountNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.AccountNo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.AccountNo, "", new { @class = "text-danger" })
+                </div>
+            </div>*@
+
+
+
+
+
+
+        <input id="txtAmount" Text="100" />
+        <select ID="ddlFrom">
+            <option value="USD" Selected="true">United States Dollars $</option>
+
+            <option Value="EUR">Euro €</option>
+            <option Value="GBP">"United Kingdom Pounds £</option>
+            <option Value="JPY">Japan Yen ¥</option>
+            <option Value="AFN">Afghanistan Afghanis ؋</option>
+            <option Value="ALL">Albania Leke Lek</option>
+            <option Value="DZD">Algeria Dinars DA</option>
+            <option Value="ARS">Argentina Pesos $</option>
+            <option Value="AUD">Australia Dollars $</option>
+            <option Value="BSD">Bahamas Dollars $</option>
+            <option Value="BHD">Bahrain Dinars BD</option>
+            <option Value="BDT">Bangladesh Taka Tk</option>
+            <option Value="BBD">Barbados Dollars $</option>
+            <option Value="BMD">Bermuda Dollars $</option>
+            <option Value="BRL">Brazil Reais R$</option>
+            <option Value="BGN">Bulgaria Leva лв</option>
+            <option Value="CAD">Canada Dollars $</option>
+            <option Value="XOF">CFA Francs BCEAO CFAF</option>
+            <option Value="XAF">CFA Francs BEAC CFAF</option>
+            <option Value="XPF">CFP Francs </option>
+            <option Value="CLP">Chile Pesos $</option>
+            <option Value="CNY">China Yuan Renminbi 元</option>
+            <option Value="COP">Colombia Pesos $</option>
+            <option Value="CRC">Costa Rica Colones ₡</option>
+            <option Value="HRK">Croatia Kuna kn</option>
+            <option Value="CYP">Cyprus Pounds £</option>
+            <option Value="CZK">Czech Republic Koruny Kč</option>
+            <option Value="DKK">Denmark Kroner kr</option>
+            <option Value="DOP">Dominican Republic Pesos RD$</option>
+            <option Value="XCD">East Caribbean Dollars $</option>
+            <option Value="EGP">Egypt Pounds £</option>
+            <option Value="EEK">Estonia Krooni kr</option>
+            <option Value="FJD">Fiji Dollars $</option>
+            <option Value="HKD">Hong Kong Dollars 元</option>
+            <option Value="HUF">Hungary Forint Ft</option>
+            <option Value="ISK">Iceland Kronur kr</option>
+            <option Value="XDR">IMF Special Drawing Rights </option>
+            <option Value="INR">India Rupees ₨</option>
+            <option Value="IDR">Indonesia Rupiahs Rp</option>
+            <option Value="IRR">Iran Rials ﷼</option>
+            <option Value="IQD">Iraq Dinars ID</option>
+            <option Value="ILS">Israel New Shekels ₪</option>
+            <option Value="JMD">Jamaica Dollars J$</option>
+            <option Value="JOD">Jordan Dinars JD</option>
+            <option Value="KZT">Kazakhstan Tenge лв</option>
+            <option Value="KES">Kenya Shillings K Sh</option>
+            <option Value="KWD">Kuwait Dinars KD</option>
+            <option Value="LBP">Lebanon Pounds £</option>
+            <option Value="MYR">Malaysia Ringgits RM</option>
+            <option Value="MTL">Malta Liri Lm</option>
+            <option Value="MUR">Mauritius Rupees ₨</option>
+            <option Value="MXN">Mexico Pesos $</option>
+            <option Value="MAD">Morocco Dirhams DH</option>
+            <option Value="NZD">New Zealand Dollars $</option>
+            <option Value="NGN">Nigeria Nairas ₦</option>
+            <option Value="NOK">Norway Kroner kr</option>
+            <option Value="OMR">Oman Rials ﷼</option>
+            <option Value="PKR">Pakistan Rupees ₨</option>
+            <option Value="XPD">Palladium Ounces </option>
+            <option Value="PEN">Peru Nuevos Soles S/.</option>
+            <option Value="PHP">Philippines Pesos Php</option>
+            <option Value="PLN">Poland Zlotych zł</option>
+            <option Value="QAR">Qatar Riyals ﷼</option>
+            <option Value="RON">Romania New Lei lei</option>
+            <option Value="RUB">Russia Rubles руб</option>
+            <option Value="SAR">Saudi Arabia Riyals ﷼</option>
+            <option Value="XAG">Silver Ounces </option>
+            <option Value="SGD">Singapore Dollars $</option>
+            <option Value="ZAR">South Africa Rand R</option>
+            <option Value="KRW">South Korea Won ₩</option>
+            <option Value="LKR">Sri Lanka Rupees ₨</option>
+            <option Value="SDG">Sudan Pounds </option>
+            <option Value="SEK">Sweden Kronor kr</option>
+            <option Value="CHF">Switzerland Francs CHF</option>
+            <option Value="TWD">Taiwan New Dollars NT$</option>
+            <option Value="THB">Thailand Baht ฿</option>
+            <option Value="TTD">Trinidad and Tobago Dollars TT$</option>
+            <option Value="TND">Tunisia Dinars TD</option>
+            <option Value="TRY">Turkey Lira YTL</option>
+            <option Value="AED">United Arab Emirates Dirhams Dh</option>
+            <option Value="VEF">Venezuela Bolivares Fuertes </option>
+            <option Value="VND">Vietnam Dong ₫</option>
+            <option Value="ZMK">Zambia Kwacha ZK</option>
+        </select>
+
+
+        to
+        <select ID="ddlTo">
+            @*<asp:DropDownList ID="ddlTo" runat="server">*@
+            <option value="USD" Selected="true">United States Dollars $</option>
+            <option Value="EUR">Euro €</option>
+            <option Value="GBP">"United Kingdom Pounds £</option>
+            <option Value="JPY">Japan Yen ¥</option>
+            <option Value="AFN">Afghanistan Afghanis ؋</option>
+            <option Value="ALL">Albania Leke Lek</option>
+            <option Value="DZD">Algeria Dinars DA</option>
+            <option Value="ARS">Argentina Pesos $</option>
+            <option Value="AUD">Australia Dollars $</option>
+            <option Value="BSD">Bahamas Dollars $</option>
+            <option Value="BHD">Bahrain Dinars BD</option>
+            <option Value="BDT">Bangladesh Taka Tk</option>
+            <option Value="BBD">Barbados Dollars $</option>
+            <option Value="BMD">Bermuda Dollars $</option>
+            <option Value="BRL">Brazil Reais R$</option>
+            <option Value="BGN">Bulgaria Leva лв</option>
+            <option Value="CAD">Canada Dollars $</option>
+            <option Value="XOF">CFA Francs BCEAO CFAF</option>
+            <option Value="XAF">CFA Francs BEAC CFAF</option>
+            <option Value="XPF">CFP Francs </option>
+            <option Value="CLP">Chile Pesos $</option>
+            <option Value="CNY">China Yuan Renminbi 元</option>
+            <option Value="COP">Colombia Pesos $</option>
+            <option Value="CRC">Costa Rica Colones ₡</option>
+            <option Value="HRK">Croatia Kuna kn</option>
+            <option Value="CYP">Cyprus Pounds £</option>
+            <option Value="CZK">Czech Republic Koruny Kč</option>
+            <option Value="DKK">Denmark Kroner kr</option>
+            <option Value="DOP">Dominican Republic Pesos RD$</option>
+            <option Value="XCD">East Caribbean Dollars $</option>
+            <option Value="EGP">Egypt Pounds £</option>
+            <option Value="EEK">Estonia Krooni kr</option>
+            <option Value="FJD">Fiji Dollars $</option>
+            <option Value="HKD">Hong Kong Dollars 元</option>
+            <option Value="HUF">Hungary Forint Ft</option>
+            <option Value="ISK">Iceland Kronur kr</option>
+            <option Value="XDR">IMF Special Drawing Rights </option>
+            <option Value="INR">India Rupees ₨</option>
+            <option Value="IDR">Indonesia Rupiahs Rp</option>
+            <option Value="IRR">Iran Rials ﷼</option>
+            <option Value="IQD">Iraq Dinars ID</option>
+            <option Value="ILS">Israel New Shekels ₪</option>
+            <option Value="JMD">Jamaica Dollars J$</option>
+            <option Value="JOD">Jordan Dinars JD</option>
+            <option Value="KZT">Kazakhstan Tenge лв</option>
+            <option Value="KES">Kenya Shillings K Sh</option>
+            <option Value="KWD">Kuwait Dinars KD</option>
+            <option Value="LBP">Lebanon Pounds £</option>
+            <option Value="MYR">Malaysia Ringgits RM</option>
+            <option Value="MTL">Malta Liri Lm</option>
+            <option Value="MUR">Mauritius Rupees ₨</option>
+            <option Value="MXN">Mexico Pesos $</option>
+            <option Value="MAD">Morocco Dirhams DH</option>
+            <option Value="NZD">New Zealand Dollars $</option>
+            <option Value="NGN">Nigeria Nairas ₦</option>
+            <option Value="NOK">Norway Kroner kr</option>
+            <option Value="OMR">Oman Rials ﷼</option>
+            <option Value="PKR">Pakistan Rupees ₨</option>
+            <option Value="XPD">Palladium Ounces </option>
+            <option Value="PEN">Peru Nuevos Soles S/.</option>
+            <option Value="PHP">Philippines Pesos Php</option>
+            <option Value="PLN">Poland Zlotych zł</option>
+            <option Value="QAR">Qatar Riyals ﷼</option>
+            <option Value="RON">Romania New Lei lei</option>
+            <option Value="RUB">Russia Rubles руб</option>
+            <option Value="SAR">Saudi Arabia Riyals ﷼</option>
+            <option Value="XAG">Silver Ounces </option>
+            <option Value="SGD">Singapore Dollars $</option>
+            <option Value="ZAR">South Africa Rand R</option>
+            <option Value="KRW">South Korea Won ₩</option>
+            <option Value="LKR">Sri Lanka Rupees ₨</option>
+            <option Value="SDG">Sudan Pounds </option>
+            <option Value="SEK">Sweden Kronor kr</option>
+            <option Value="CHF">Switzerland Francs CHF</option>
+            <option Value="TWD">Taiwan New Dollars NT$</option>
+            <option Value="THB">Thailand Baht ฿</option>
+            <option Value="TTD">Trinidad and Tobago Dollars TT$</option>
+            <option Value="TND">Tunisia Dinars TD</option>
+            <option Value="TRY">Turkey Lira YTL</option>
+            <option Value="AED">United Arab Emirates Dirhams Dh</option>
+            <option Value="VEF">Venezuela Bolivares Fuertes </option>
+            <option Value="VND">Vietnam Dong ₫</option>
+            <option Value="ZMK">Zambia Kwacha ZK</option>
+        </select>
+        <input type="submit" id="btnConvert" value="Convert"  class="btn btn-danger" />
+
+
+
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Transfer" class="btn btn-danger" />
+        </div>
+    </div>
+
+
+}
+
+<div>
+ @*   @Html.ActionLink("Back to List", "Index")*@
+</div>
+
+<script>
+
+        $(document).ready(function () {
+
+            $("#btnConvert").click(function () {
+                alert("ddd");
+                var Rate = { txtAmount: $("#txtAmount").val(), ddlFrom: $("#ddlFrom").val(), ddlTo: $("#ddlTo").val() };
+
+                $.ajax({
+
+                    type: "POST",
+
+                    url: '@Url.Action("User", "Convert")',
+
+                    data: JSON.stringify({ Rate }),
+
+                    contentType: "application/json; charset=utf-8",
+
+                    dataType: "json",
+
+                    success: function (data) {
+
+                        //alert(data.stockId + "-" + data.StockName + "-"+  data.StockPrice);
+
+                    }
+
+                });
+
+            });
+
+        });
+
+</script>
+
+@*<script>
+    function Convert() {
+        alert("ttt");
+       /* var Rate = {};*/
+
+     var Rate = $('#txtAmount').val();
+        ////Rate.from = $('#ddlFrom').val();
+        ////Rate.to = $('#ddlTo').val();
+        $.ajax({
+           
+             url: "@Url.Action("User", "Convert")",
+           data: JSON.stringify(Rate),
+                contentType: "application/json;charset=utf-8",
+                dataType: "json",
+            success: function (r) {
+                alert(r.d);
+            }
+        });
+        return false;
+    }
+</script>*@

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="da2acaff26b64c589d248442f9b826dd" Name="Diagram1" ZoomLevel="65">
+        <EntityTypeShape EntityType="E_Bank_DBModel.AccountType" Width="1.5" PointX="6" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="E_Bank_DBModel.tb_Account" Width="1.5" PointX="8.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="E_Bank_DBModel.tb_Beneficiary" Width="1.5" PointX="5.25" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="E_Bank_DBModel.tb_Customer" Width="1.5" PointX="3" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="E_Bank_DBModel.tb_LoginDetails" Width="1.5" PointX="5.25" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="E_Bank_DBModel.tb_Roles" Width="1.5" PointX="0.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="E_Bank_DBModel.tb_Transaction" Width="1.5" PointX="5.25" PointY="14.75" IsExpanded="true" />
+        <AssociationConnector Association="E_Bank_DBModel.FK_tb_Account_AccountType" ManuallyRouted="false" />
+        <AssociationConnector Association="E_Bank_DBModel.FK_tb_Account_tb_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="E_Bank_DBModel.FK_tb_Beneficiary_tb_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="E_Bank_DBModel.FK_tb_Customer_tb_Roles" ManuallyRouted="false" />
+        <AssociationConnector Association="E_Bank_DBModel.FK_tb_LoginDetails_tb_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="E_Bank_DBModel.FK_tb_Transaction_tb_Customer" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

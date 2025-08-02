@@ -1,0 +1,51 @@
+﻿@model IEnumerable<E_BANK.Database.tb_Account>
+
+@{
+    ViewBag.Title = "AccountDetails";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<h2>Bank Account Details</h2>
+
+
+<table class="table table-hover">
+    <thead>
+        <tr class="bg-primary">
+            <th class="bg-primary">Account Number</th>
+            <th class="bg-primary">Name</th>
+            <th class="bg-primary">Current Balance</th>
+            <th class="bg-primary">Branch</th>
+
+            <th class="bg-primary">Sort_Code</th>
+            <th class="bg-primary">AccountType</th>
+            <th class="bg-primary">AccountStatus</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr class="active">
+            <td class="danger">@item.AccountNo</td>
+            <td class="danger">@(item.tb_Customer.FirstName + " " + item.tb_Customer.LastName)</td>
+            <td class="danger">@item.AccountCurrent_Balance</td>
+            <td class="danger">@item.Branch</td>
+            <td class="danger">@item.Sort_Code</td>
+            <td class="danger">@item.AccountType.AccountTypeName</td>
+            <td class="danger">@item.AccountStatus</td>
+            <td class="danger"><a href="@Url.Action("ActivateAccount", "Admin", new { @id = @item.AccountId }) " class="fa fa-envelope"></a></td>
+            @*<td class="danger"><a href="@Url.Action("DispatchMail", "Master", new { @id = @item.PaymentId }) " class="fa fa-envelope"></a></td>*@
+            @*<td class="danger"><a href="@Url.Action("OrderDeliveryMail", "Master", new { @id = @item.PaymentId }) " class="fa fa-envelope" ></a></td>*@
+        </tr>
+        }
+    </tbody>
+</table>
+<p class="glyphicon glyphicon-hand-left">
+    @Html.ActionLink("Home", "Index")
+</p>
+
+
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+

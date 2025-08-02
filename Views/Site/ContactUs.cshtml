@@ -1,0 +1,121 @@
+﻿
+@{
+    ViewBag.Title = "ContactUs";
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+<div id="content-home" class="span12 content group">
+    <div class="page type-page status-publish hentry group">
+
+        <div id="page-meta" class="group">
+            <div class="container">
+                <div class="row">
+                    <div class="span12">
+                        <div class="title">
+                            <div class="icontitle"><img src="~/SiteTemp/images/contact-form/contact_icon.png" alt="website template image"></div>
+                            <div class="title-with-icon">
+                                <h1>Get in touch</h1>
+                            </div>
+                        </div>
+                        <div class="breadcrumbs">
+                            &emsp;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="map">
+            <iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="//maps.google.it/maps?ll=41.891288,12.502098&amp;spn=0.209059,0.338173&amp;t=m&amp;z=12&amp;output=embed"></iframe>
+            <div class="map-overlay-top"></div>
+            <div class="map-overlay-bottom"></div>
+        </div>
+
+        <div class="slogan">
+            &emsp;
+        </div>
+        <div id="primary" class="sidebar-right">
+            <div class="container group">
+                <div class="row">
+                    <div id="content-page" class="span9 content group">
+                        <div class="page type-page status-publish hentry group">
+                            <form class="contact-form row" method="post" action="" enctype="multipart/form-data">
+                                <div class="usermessagea"></div>
+                                <fieldset>
+                                    <ul>
+                                        <li class="text-field with-icon span3">
+                                            <label for="name-contact-form"> <span class="mainlabel">Name</span></label>
+                                            <div class="input-prepend">
+                                                <span class="add-on"><img src="~/SiteTemp/images/contact-form/user.png" alt="website template image"></span>
+                                                <input type="text" name="yit_contact[name]" id="name-contact-form" class="with-icon required" value="">
+                                            </div>
+                                            <div class="msg-error"></div>
+                                            <div class="clear"></div>
+                                        </li>
+                                        <li class="text-field with-icon span3">
+                                            <label for="email-contact-form"> <span class="mainlabel">Email</span></label>
+                                            <div class="input-prepend">
+                                                <span class="add-on"><img src="~/SiteTemp/images/contact-form/envelope.png" alt="website template image"></span>
+                                                <input type="text" name="yit_contact[email]" id="email-contact-form" class="with-icon required email-validate" value="">
+                                            </div>
+                                            <div class="msg-error"></div>
+                                            <div class="clear"></div>
+                                        </li>
+                                        <li class="text-field with-icon span3">
+                                            <label for="phone-contact-form"> <span class="mainlabel">Phone</span></label>
+                                            <div class="input-prepend">
+                                                <span class="add-on"><img src="~/SiteTemp/images/contact-form/phone.png" alt="website template image"></span>
+                                                <input type="text" name="yit_contact[phone]" id="phone-contact-form" class="with-icon" value="">
+                                            </div>
+                                            <div class="msg-error"></div>
+                                            <div class="clear"></div>
+                                        </li>
+                                        <li class="textarea-field with-icon span9">
+                                            <label for="message-contact-form"> <span class="mainlabel">Message</span></label>
+                                            <div class="input-prepend">
+                                                <span class="add-on"><img src="~/SiteTemp/images/contact-form/pencil.png" alt="website template image"></span>
+                                                <textarea name="yit_contact[message]" id="message-contact-form" rows="8" cols="30" class="with-icon required"></textarea>
+                                            </div>
+                                            <div class="msg-error"></div>
+                                            <div class="clear"></div>
+                                        </li>
+                                        <li class="submit-button span9">
+                                            <input type="text" name="yit_bot" id="yit_bot">
+                                            <input type="submit" name="yit_sendemail" value="Send Message" class="sendmail alignright">
+                                            <div class="clear"></div>
+                                        </li>
+                                    </ul>
+                                </fieldset>
+                            </form>
+                            <script type="text/javascript">
+                                var messages_form_228 = {
+                                    name: "Insert the name",
+                                    email: "Insert a valid email",
+                                    message: "Insert a message"
+                                };
+                            </script>
+                        </div>
+                    </div>
+
+                    <div id="sidebar-contact" class="span3 sidebar group">
+                        <div class="widget-first widget contact-info">
+                            <h3>Contacts</h3>
+                            <div class="sidebar-nav">
+                                <ul>
+                                    <li><i class="icon-map-marker" style="color:#000;font-size:12px;width:12px;height:12px"></i> <span>Address:</span> Name, Street - Land</li>
+                                    <li><i class="icon-phone" style="color:#000;font-size:12px;width:12px;height:12px"></i> <span>Mobile:</span> +00 0000000000</li>
+                                    <li><i class="icon-print" style="color:#000;font-size:12px;width:12px;height:12px"></i> <span>Fax:</span> +00 0000 000 000</li>
+                                    <li><i class="icon-envelope" style="color:#000;font-size:12px;width:12px;height:12px"></i> <span>Email:</span> name@domain.com</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="widget-last widget last-tweets">
+                            <div class="list-tweets-2"></div>
+                            <p id="follow-twitter"><a href="https://www.free-css.com/free-css-templates"> Follow us on Twitter →</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

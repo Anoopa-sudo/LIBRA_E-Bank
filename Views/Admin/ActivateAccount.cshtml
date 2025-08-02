@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "ActivateAccount";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+         @*<!--*@
+        window.onload = function () {
+                alert("@ViewBag.Message");
+
+                window.location.href = '@Url.Action("AllActiveAccountDetails", "Admin")';
+            }
+         //-->
+    </script>
+}

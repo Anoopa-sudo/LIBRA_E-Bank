@@ -1,0 +1,53 @@
+﻿@model IEnumerable<E_BANK.Database.tb_Transaction>
+
+@{
+    ViewBag.Title = "TransactionHistory";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+
+<h2>Transaction History</h2>
+
+
+<table class="table table-hover">
+    <thead>
+        <tr class="bg-primary">
+            <th class="bg-primary">Payee Name</th>
+            <th class="bg-primary">Account No</th>
+            <th class="bg-primary">Transaction Type</th>
+            <th class="bg-primary">Bank</th>
+            <th class="bg-primary">Branch</th>
+            <th class="bg-primary">Bank Address</th>
+            <th class="bg-primary">Sort Code</th>
+
+            <th class="bg-primary">SWIFT Code</th>
+            <th class="bg-primary">IBAN Number</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr class="active">
+            <td class="danger">@item.Transaction_To_Name</td>
+
+            <td class="danger">@item.Transaction_To_AccNo</td>
+
+            <td class="danger">@item.Transaction_Type</td>
+            <td class="danger">@item.Transaction_To_Bank</td>
+            <td class="danger">@item.Transaction_To_Branch</td>
+            <td class="danger">@item.Transaction_To_Bank_Address</td>
+            <td class="danger">@item.Transaction_To_Sort_Code</td>
+            <td class="danger">@item.Transaction_To_Swift_Code</td>
+            <td class="danger">@item.Transaction_To_IBAN_No</td>
+
+
+        </tr>
+        }
+    </tbody>
+</table>
+<p class="glyphicon glyphicon-hand-left">
+    @Html.ActionLink("Home", "Home")
+</p>
+
+
+

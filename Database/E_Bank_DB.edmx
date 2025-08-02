@@ -1,0 +1,562 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="E_Bank_DBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AccountType">
+          <Key>
+            <PropertyRef Name="AccountTypeId" />
+          </Key>
+          <Property Name="AccountTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountTypeName" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="tb_Account">
+          <Key>
+            <PropertyRef Name="AccountId" />
+          </Key>
+          <Property Name="AccountId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AccountNo" Type="bigint" />
+          <Property Name="AccountTypeId" Type="int" Nullable="false" />
+          <Property Name="AccountCurrent_Balance" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Branch" Type="varchar" MaxLength="50" />
+          <Property Name="Account_Open_Date" Type="date" />
+          <Property Name="AccountStatus" Type="varchar" MaxLength="50" />
+          <Property Name="No_Of_Loans" Type="int" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="Account_Close_Date" Type="date" />
+          <Property Name="Sort_Code" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tb_Beneficiary">
+          <Key>
+            <PropertyRef Name="BeneficiaryId" />
+          </Key>
+          <Property Name="BeneficiaryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Beneficiary_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Beneficiary_AccountNo" Type="bigint" />
+          <Property Name="Beneficiary_Bank" Type="varchar" MaxLength="50" />
+          <Property Name="Beneficiary_Bank_Address" Type="varchar(max)" />
+          <Property Name="Beneficiary_Bank_Branch" Type="varchar" MaxLength="50" />
+          <Property Name="Beneficiary_Sort_Code" Type="varchar" MaxLength="50" />
+          <Property Name="Beneficiary_Swift_Code" Type="varchar" MaxLength="50" />
+          <Property Name="Beneficiary_IBAN_No" Type="varchar" MaxLength="50" />
+          <Property Name="CustomerID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tb_Customer">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FirstName" Type="varchar" MaxLength="50" />
+          <Property Name="LastName" Type="varchar" MaxLength="50" />
+          <Property Name="Title" Type="varchar" MaxLength="50" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="Gender" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="varchar(max)" />
+          <Property Name="City" Type="varchar" MaxLength="50" />
+          <Property Name="Zip" Type="varchar" MaxLength="50" />
+          <Property Name="IdNo" Type="varchar(max)" />
+          <Property Name="Branch" Type="varchar" MaxLength="50" />
+          <Property Name="Email" Type="varchar" MaxLength="50" />
+          <Property Name="MobileNo" Type="varchar(max)" />
+          <Property Name="Username" Type="varchar" MaxLength="50" />
+          <Property Name="Password" Type="varchar(max)" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tb_LoginDetails">
+          <Key>
+            <PropertyRef Name="Lid" />
+          </Key>
+          <Property Name="Lid" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LastLoginDate" Type="date" />
+          <Property Name="LastLoginTime" Type="varchar(max)" />
+          <Property Name="Uid" Type="int" />
+          <Property Name="TotalLogin" Type="int" />
+        </EntityType>
+        <EntityType Name="tb_Roles">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tb_Transaction">
+          <Key>
+            <PropertyRef Name="TransactionID" />
+          </Key>
+          <Property Name="TransactionID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Transaction_Date" Type="date" />
+          <Property Name="Transaction_Amount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Transaction_Type" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_Remarks" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_To_AccNo" Type="bigint" />
+          <Property Name="Transaction_To_Name" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_To_Bank" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_To_Branch" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_To_Bank_Address" Type="varchar(max)" />
+          <Property Name="Transaction_To_Sort_Code" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_To_Swift_Code" Type="varchar" MaxLength="50" />
+          <Property Name="Transaction_To_IBAN_No" Type="varchar" MaxLength="50" />
+          <Property Name="CustomerID" Type="int" Nullable="false" />
+          <Property Name="AccountNo" Type="int" />
+        </EntityType>
+        <Association Name="FK_tb_Account_AccountType">
+          <End Role="AccountType" Type="Self.AccountType" Multiplicity="1" />
+          <End Role="tb_Account" Type="Self.tb_Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccountType">
+              <PropertyRef Name="AccountTypeId" />
+            </Principal>
+            <Dependent Role="tb_Account">
+              <PropertyRef Name="AccountTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Account_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="1" />
+          <End Role="tb_Account" Type="Self.tb_Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_Account">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Beneficiary_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="1" />
+          <End Role="tb_Beneficiary" Type="Self.tb_Beneficiary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_Beneficiary">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Customer_tb_Roles">
+          <End Role="tb_Roles" Type="Self.tb_Roles" Multiplicity="1" />
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Roles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="tb_Customer">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_LoginDetails_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="0..1" />
+          <End Role="tb_LoginDetails" Type="Self.tb_LoginDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_LoginDetails">
+              <PropertyRef Name="Uid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Transaction_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="1" />
+          <End Role="tb_Transaction" Type="Self.tb_Transaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_Transaction">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="E_Bank_DBModelStoreContainer">
+          <EntitySet Name="AccountType" EntityType="Self.AccountType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_Account" EntityType="Self.tb_Account" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_Beneficiary" EntityType="Self.tb_Beneficiary" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_Customer" EntityType="Self.tb_Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_LoginDetails" EntityType="Self.tb_LoginDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_Roles" EntityType="Self.tb_Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tb_Transaction" EntityType="Self.tb_Transaction" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_tb_Account_AccountType" Association="Self.FK_tb_Account_AccountType">
+            <End Role="AccountType" EntitySet="AccountType" />
+            <End Role="tb_Account" EntitySet="tb_Account" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Account_tb_Customer" Association="Self.FK_tb_Account_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_Account" EntitySet="tb_Account" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Beneficiary_tb_Customer" Association="Self.FK_tb_Beneficiary_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_Beneficiary" EntitySet="tb_Beneficiary" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Customer_tb_Roles" Association="Self.FK_tb_Customer_tb_Roles">
+            <End Role="tb_Roles" EntitySet="tb_Roles" />
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_LoginDetails_tb_Customer" Association="Self.FK_tb_LoginDetails_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_LoginDetails" EntitySet="tb_LoginDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Transaction_tb_Customer" Association="Self.FK_tb_Transaction_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_Transaction" EntitySet="tb_Transaction" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="E_Bank_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AccountType">
+          <Key>
+            <PropertyRef Name="AccountTypeId" />
+          </Key>
+          <Property Name="AccountTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountTypeName" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tb_Account" Relationship="Self.FK_tb_Account_AccountType" FromRole="AccountType" ToRole="tb_Account" />
+        </EntityType>
+        <EntityType Name="tb_Account">
+          <Key>
+            <PropertyRef Name="AccountId" />
+          </Key>
+          <Property Name="AccountId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AccountNo" Type="Int64" />
+          <Property Name="AccountTypeId" Type="Int32" Nullable="false" />
+          <Property Name="AccountCurrent_Balance" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Branch" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Account_Open_Date" Type="DateTime" Precision="0" />
+          <Property Name="AccountStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="No_Of_Loans" Type="Int32" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="Account_Close_Date" Type="DateTime" Precision="0" />
+          <Property Name="Sort_Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AccountType" Relationship="Self.FK_tb_Account_AccountType" FromRole="tb_Account" ToRole="AccountType" />
+          <NavigationProperty Name="tb_Customer" Relationship="Self.FK_tb_Account_tb_Customer" FromRole="tb_Account" ToRole="tb_Customer" />
+        </EntityType>
+        <EntityType Name="tb_Beneficiary">
+          <Key>
+            <PropertyRef Name="BeneficiaryId" />
+          </Key>
+          <Property Name="BeneficiaryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Beneficiary_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Beneficiary_AccountNo" Type="Int64" />
+          <Property Name="Beneficiary_Bank" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Beneficiary_Bank_Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Beneficiary_Bank_Branch" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Beneficiary_Sort_Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Beneficiary_Swift_Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Beneficiary_IBAN_No" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CustomerID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="tb_Customer" Relationship="Self.FK_tb_Beneficiary_tb_Customer" FromRole="tb_Beneficiary" ToRole="tb_Customer" />
+        </EntityType>
+        <EntityType Name="tb_Customer">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="DOB" Type="DateTime" Precision="0" />
+          <Property Name="Gender" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Zip" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Branch" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Password" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="RoleId" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tb_Account" Relationship="Self.FK_tb_Account_tb_Customer" FromRole="tb_Customer" ToRole="tb_Account" />
+          <NavigationProperty Name="tb_Beneficiary" Relationship="Self.FK_tb_Beneficiary_tb_Customer" FromRole="tb_Customer" ToRole="tb_Beneficiary" />
+          <NavigationProperty Name="tb_Roles" Relationship="Self.FK_tb_Customer_tb_Roles" FromRole="tb_Customer" ToRole="tb_Roles" />
+          <NavigationProperty Name="tb_LoginDetails" Relationship="Self.FK_tb_LoginDetails_tb_Customer" FromRole="tb_Customer" ToRole="tb_LoginDetails" />
+          <NavigationProperty Name="tb_Transaction" Relationship="Self.FK_tb_Transaction_tb_Customer" FromRole="tb_Customer" ToRole="tb_Transaction" />
+        </EntityType>
+        <EntityType Name="tb_LoginDetails">
+          <Key>
+            <PropertyRef Name="Lid" />
+          </Key>
+          <Property Name="Lid" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LastLoginDate" Type="DateTime" Precision="0" />
+          <Property Name="LastLoginTime" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Uid" Type="Int32" />
+          <Property Name="TotalLogin" Type="Int32" />
+          <NavigationProperty Name="tb_Customer" Relationship="Self.FK_tb_LoginDetails_tb_Customer" FromRole="tb_LoginDetails" ToRole="tb_Customer" />
+        </EntityType>
+        <EntityType Name="tb_Roles">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tb_Customer" Relationship="Self.FK_tb_Customer_tb_Roles" FromRole="tb_Roles" ToRole="tb_Customer" />
+        </EntityType>
+        <EntityType Name="tb_Transaction">
+          <Key>
+            <PropertyRef Name="TransactionID" />
+          </Key>
+          <Property Name="TransactionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Transaction_Date" Type="DateTime" Precision="0" />
+          <Property Name="Transaction_Amount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Transaction_Type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_Remarks" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_AccNo" Type="Int64" />
+          <Property Name="Transaction_To_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_Bank" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_Branch" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_Bank_Address" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_Sort_Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_Swift_Code" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Transaction_To_IBAN_No" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CustomerID" Type="Int32" Nullable="false" />
+          <Property Name="AccountNo" Type="Int32" />
+          <NavigationProperty Name="tb_Customer" Relationship="Self.FK_tb_Transaction_tb_Customer" FromRole="tb_Transaction" ToRole="tb_Customer" />
+        </EntityType>
+        <Association Name="FK_tb_Account_AccountType">
+          <End Role="AccountType" Type="Self.AccountType" Multiplicity="1" />
+          <End Role="tb_Account" Type="Self.tb_Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccountType">
+              <PropertyRef Name="AccountTypeId" />
+            </Principal>
+            <Dependent Role="tb_Account">
+              <PropertyRef Name="AccountTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Account_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="1" />
+          <End Role="tb_Account" Type="Self.tb_Account" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_Account">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Beneficiary_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="1" />
+          <End Role="tb_Beneficiary" Type="Self.tb_Beneficiary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_Beneficiary">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Customer_tb_Roles">
+          <End Role="tb_Roles" Type="Self.tb_Roles" Multiplicity="1" />
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Roles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="tb_Customer">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_LoginDetails_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="0..1" />
+          <End Role="tb_LoginDetails" Type="Self.tb_LoginDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_LoginDetails">
+              <PropertyRef Name="Uid" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tb_Transaction_tb_Customer">
+          <End Role="tb_Customer" Type="Self.tb_Customer" Multiplicity="1" />
+          <End Role="tb_Transaction" Type="Self.tb_Transaction" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Customer">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="tb_Transaction">
+              <PropertyRef Name="CustomerID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="E_Bank_DBEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AccountTypes" EntityType="Self.AccountType" />
+          <EntitySet Name="tb_Account" EntityType="Self.tb_Account" />
+          <EntitySet Name="tb_Beneficiary" EntityType="Self.tb_Beneficiary" />
+          <EntitySet Name="tb_Customer" EntityType="Self.tb_Customer" />
+          <EntitySet Name="tb_LoginDetails" EntityType="Self.tb_LoginDetails" />
+          <EntitySet Name="tb_Roles" EntityType="Self.tb_Roles" />
+          <EntitySet Name="tb_Transaction" EntityType="Self.tb_Transaction" />
+          <AssociationSet Name="FK_tb_Account_AccountType" Association="Self.FK_tb_Account_AccountType">
+            <End Role="AccountType" EntitySet="AccountTypes" />
+            <End Role="tb_Account" EntitySet="tb_Account" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Account_tb_Customer" Association="Self.FK_tb_Account_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_Account" EntitySet="tb_Account" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Beneficiary_tb_Customer" Association="Self.FK_tb_Beneficiary_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_Beneficiary" EntitySet="tb_Beneficiary" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Customer_tb_Roles" Association="Self.FK_tb_Customer_tb_Roles">
+            <End Role="tb_Roles" EntitySet="tb_Roles" />
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_LoginDetails_tb_Customer" Association="Self.FK_tb_LoginDetails_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_LoginDetails" EntitySet="tb_LoginDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tb_Transaction_tb_Customer" Association="Self.FK_tb_Transaction_tb_Customer">
+            <End Role="tb_Customer" EntitySet="tb_Customer" />
+            <End Role="tb_Transaction" EntitySet="tb_Transaction" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="E_Bank_DBModelStoreContainer" CdmEntityContainer="E_Bank_DBEntities1">
+          <EntitySetMapping Name="AccountTypes">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.AccountType">
+              <MappingFragment StoreEntitySet="AccountType">
+                <ScalarProperty Name="AccountTypeId" ColumnName="AccountTypeId" />
+                <ScalarProperty Name="AccountTypeName" ColumnName="AccountTypeName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_Account">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Account">
+              <MappingFragment StoreEntitySet="tb_Account">
+                <ScalarProperty Name="AccountId" ColumnName="AccountId" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+                <ScalarProperty Name="AccountTypeId" ColumnName="AccountTypeId" />
+                <ScalarProperty Name="AccountCurrent_Balance" ColumnName="AccountCurrent_Balance" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="Account_Open_Date" ColumnName="Account_Open_Date" />
+                <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
+                <ScalarProperty Name="No_Of_Loans" ColumnName="No_Of_Loans" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Account_Close_Date" ColumnName="Account_Close_Date" />
+                <ScalarProperty Name="Sort_Code" ColumnName="Sort_Code" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_Beneficiary">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Beneficiary">
+              <MappingFragment StoreEntitySet="tb_Beneficiary">
+                <ScalarProperty Name="BeneficiaryId" ColumnName="BeneficiaryId" />
+                <ScalarProperty Name="Beneficiary_Name" ColumnName="Beneficiary_Name" />
+                <ScalarProperty Name="Beneficiary_AccountNo" ColumnName="Beneficiary_AccountNo" />
+                <ScalarProperty Name="Beneficiary_Bank" ColumnName="Beneficiary_Bank" />
+                <ScalarProperty Name="Beneficiary_Bank_Address" ColumnName="Beneficiary_Bank_Address" />
+                <ScalarProperty Name="Beneficiary_Bank_Branch" ColumnName="Beneficiary_Bank_Branch" />
+                <ScalarProperty Name="Beneficiary_Sort_Code" ColumnName="Beneficiary_Sort_Code" />
+                <ScalarProperty Name="Beneficiary_Swift_Code" ColumnName="Beneficiary_Swift_Code" />
+                <ScalarProperty Name="Beneficiary_IBAN_No" ColumnName="Beneficiary_IBAN_No" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_Customer">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Customer">
+              <MappingFragment StoreEntitySet="tb_Customer">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Zip" ColumnName="Zip" />
+                <ScalarProperty Name="IdNo" ColumnName="IdNo" />
+                <ScalarProperty Name="Branch" ColumnName="Branch" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_LoginDetails">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.tb_LoginDetails">
+              <MappingFragment StoreEntitySet="tb_LoginDetails">
+                <ScalarProperty Name="Lid" ColumnName="Lid" />
+                <ScalarProperty Name="LastLoginDate" ColumnName="LastLoginDate" />
+                <ScalarProperty Name="LastLoginTime" ColumnName="LastLoginTime" />
+                <ScalarProperty Name="Uid" ColumnName="Uid" />
+                <ScalarProperty Name="TotalLogin" ColumnName="TotalLogin" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_Roles">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Roles">
+              <MappingFragment StoreEntitySet="tb_Roles">
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tb_Transaction">
+            <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Transaction">
+              <MappingFragment StoreEntitySet="tb_Transaction">
+                <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+                <ScalarProperty Name="Transaction_Date" ColumnName="Transaction_Date" />
+                <ScalarProperty Name="Transaction_Amount" ColumnName="Transaction_Amount" />
+                <ScalarProperty Name="Transaction_Type" ColumnName="Transaction_Type" />
+                <ScalarProperty Name="Transaction_Remarks" ColumnName="Transaction_Remarks" />
+                <ScalarProperty Name="Transaction_To_AccNo" ColumnName="Transaction_To_AccNo" />
+                <ScalarProperty Name="Transaction_To_Name" ColumnName="Transaction_To_Name" />
+                <ScalarProperty Name="Transaction_To_Bank" ColumnName="Transaction_To_Bank" />
+                <ScalarProperty Name="Transaction_To_Branch" ColumnName="Transaction_To_Branch" />
+                <ScalarProperty Name="Transaction_To_Bank_Address" ColumnName="Transaction_To_Bank_Address" />
+                <ScalarProperty Name="Transaction_To_Sort_Code" ColumnName="Transaction_To_Sort_Code" />
+                <ScalarProperty Name="Transaction_To_Swift_Code" ColumnName="Transaction_To_Swift_Code" />
+                <ScalarProperty Name="Transaction_To_IBAN_No" ColumnName="Transaction_To_IBAN_No" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

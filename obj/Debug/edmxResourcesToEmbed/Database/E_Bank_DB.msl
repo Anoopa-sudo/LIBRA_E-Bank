@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="E_Bank_DBModelStoreContainer" CdmEntityContainer="E_Bank_DBEntities1">
+    <EntitySetMapping Name="AccountTypes">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.AccountType">
+        <MappingFragment StoreEntitySet="AccountType">
+          <ScalarProperty Name="AccountTypeId" ColumnName="AccountTypeId" />
+          <ScalarProperty Name="AccountTypeName" ColumnName="AccountTypeName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tb_Account">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Account">
+        <MappingFragment StoreEntitySet="tb_Account">
+          <ScalarProperty Name="AccountId" ColumnName="AccountId" />
+          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+          <ScalarProperty Name="AccountTypeId" ColumnName="AccountTypeId" />
+          <ScalarProperty Name="AccountCurrent_Balance" ColumnName="AccountCurrent_Balance" />
+          <ScalarProperty Name="Branch" ColumnName="Branch" />
+          <ScalarProperty Name="Account_Open_Date" ColumnName="Account_Open_Date" />
+          <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
+          <ScalarProperty Name="No_Of_Loans" ColumnName="No_Of_Loans" />
+          <ScalarProperty Name="UserID" ColumnName="UserID" />
+          <ScalarProperty Name="Account_Close_Date" ColumnName="Account_Close_Date" />
+          <ScalarProperty Name="Sort_Code" ColumnName="Sort_Code" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tb_Beneficiary">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Beneficiary">
+        <MappingFragment StoreEntitySet="tb_Beneficiary">
+          <ScalarProperty Name="BeneficiaryId" ColumnName="BeneficiaryId" />
+          <ScalarProperty Name="Beneficiary_Name" ColumnName="Beneficiary_Name" />
+          <ScalarProperty Name="Beneficiary_AccountNo" ColumnName="Beneficiary_AccountNo" />
+          <ScalarProperty Name="Beneficiary_Bank" ColumnName="Beneficiary_Bank" />
+          <ScalarProperty Name="Beneficiary_Bank_Address" ColumnName="Beneficiary_Bank_Address" />
+          <ScalarProperty Name="Beneficiary_Bank_Branch" ColumnName="Beneficiary_Bank_Branch" />
+          <ScalarProperty Name="Beneficiary_Sort_Code" ColumnName="Beneficiary_Sort_Code" />
+          <ScalarProperty Name="Beneficiary_Swift_Code" ColumnName="Beneficiary_Swift_Code" />
+          <ScalarProperty Name="Beneficiary_IBAN_No" ColumnName="Beneficiary_IBAN_No" />
+          <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tb_Customer">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Customer">
+        <MappingFragment StoreEntitySet="tb_Customer">
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="Title" ColumnName="Title" />
+          <ScalarProperty Name="DOB" ColumnName="DOB" />
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Zip" ColumnName="Zip" />
+          <ScalarProperty Name="IdNo" ColumnName="IdNo" />
+          <ScalarProperty Name="Branch" ColumnName="Branch" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tb_LoginDetails">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.tb_LoginDetails">
+        <MappingFragment StoreEntitySet="tb_LoginDetails">
+          <ScalarProperty Name="Lid" ColumnName="Lid" />
+          <ScalarProperty Name="LastLoginDate" ColumnName="LastLoginDate" />
+          <ScalarProperty Name="LastLoginTime" ColumnName="LastLoginTime" />
+          <ScalarProperty Name="Uid" ColumnName="Uid" />
+          <ScalarProperty Name="TotalLogin" ColumnName="TotalLogin" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tb_Roles">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Roles">
+        <MappingFragment StoreEntitySet="tb_Roles">
+          <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+          <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="tb_Transaction">
+      <EntityTypeMapping TypeName="E_Bank_DBModel.tb_Transaction">
+        <MappingFragment StoreEntitySet="tb_Transaction">
+          <ScalarProperty Name="TransactionID" ColumnName="TransactionID" />
+          <ScalarProperty Name="Transaction_Date" ColumnName="Transaction_Date" />
+          <ScalarProperty Name="Transaction_Amount" ColumnName="Transaction_Amount" />
+          <ScalarProperty Name="Transaction_Type" ColumnName="Transaction_Type" />
+          <ScalarProperty Name="Transaction_Remarks" ColumnName="Transaction_Remarks" />
+          <ScalarProperty Name="Transaction_To_AccNo" ColumnName="Transaction_To_AccNo" />
+          <ScalarProperty Name="Transaction_To_Name" ColumnName="Transaction_To_Name" />
+          <ScalarProperty Name="Transaction_To_Bank" ColumnName="Transaction_To_Bank" />
+          <ScalarProperty Name="Transaction_To_Branch" ColumnName="Transaction_To_Branch" />
+          <ScalarProperty Name="Transaction_To_Bank_Address" ColumnName="Transaction_To_Bank_Address" />
+          <ScalarProperty Name="Transaction_To_Sort_Code" ColumnName="Transaction_To_Sort_Code" />
+          <ScalarProperty Name="Transaction_To_Swift_Code" ColumnName="Transaction_To_Swift_Code" />
+          <ScalarProperty Name="Transaction_To_IBAN_No" ColumnName="Transaction_To_IBAN_No" />
+          <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+          <ScalarProperty Name="AccountNo" ColumnName="AccountNo" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

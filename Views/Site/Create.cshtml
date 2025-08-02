@@ -1,0 +1,294 @@
+﻿@model E_BANK.Models.Customer
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_SiteLayout.cshtml";
+}
+
+@using (Html.BeginForm("Create", "Site", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="widget-first widget span6 yit_quick_contact">
+        <h3>Registration</h3>
+        <div class="form-horizontal">
+            @*<form class="contact-form row" method="post" action="" enctype="multipart/form-data">*@
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="usermessagea"></div>
+                <fieldset>
+                    <ul>
+                        @*<li class="text-field with-icon span3">*@
+                        <label>
+                            <span class="mainlabel">Firstname</span>
+                        </label>
+
+                        <div class="input-prepend">
+                           
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "name", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+                        @*</li>*@
+
+                        @*<li class="text-field with-icon span3">*@
+                        <label>
+                            <span class="mainlabel">Lastname</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "name", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+                        <label>
+                            <span class="mainlabel">Title</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Title, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "name", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Date Of Birth</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.DOB, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "name", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.DOB, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Gender</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                            </span>*@
+                            @Html.RadioButtonFor(model => model.Gender, "Male")Male
+                            @Html.RadioButtonFor(model => model.Gender, "Female")Female
+                            @Html.ValidationMessageFor(model => model.Gender, "", new { @class = "text-danger" })
+
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Address</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/pencil-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "Address", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">City</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "City", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Zip</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Zip, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "Zip", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">ID Number</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.IdNo, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "123456", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.IdNo, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Branch</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/author-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Branch, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "Branch", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Branch, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Email</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/envelope-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "ex@gmail.com", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Mobile Number</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/envelope-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.MobileNo, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "0123456789", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.MobileNo, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Username</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/envelope-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "username", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+
+                        <label>
+                            <span class="mainlabel">Password</span>
+                        </label>
+
+                        <div class="input-prepend">
+                            @*<span class="add-on">
+                                    <img src="~/SiteTemp/images/footer/envelope-footer.png" alt="" title="" />
+                                </span>*@
+                            @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "with-icon required", @value = "", @placeholder = "********", @Type = "text" } })
+                            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+
+                            @*<input type="text" name="yit_contact[name]" class="with-icon required" value="" placeholder="name" />*@
+                        </div>
+                        <div class="msg-error"></div>
+                        <div class="clear"></div>
+                        
+
+
+                        <li class="submit-button span6">
+                            @*<div style="position:absolute;left:-9999px;">
+                                    <input type="text" name="email_check_2" id="email_check_2" value="" />
+                                </div>
+                                <input type="hidden" name="yit_action" value="sendemail" id="yit_action" />
+                                <input type="hidden" name="yit_referer" value="index.html" />
+                                <input type="hidden" name="id_form" value="228" />*@
+                            <input type="submit" value="submit" class="sendmail alignright" />
+
+                            @*<input type="submit" name="yit_sendemail" value="SEND" class="sendmail alignright" />*@
+                            <div class="clear"></div>
+                        </li>
+                    </ul>
+                </fieldset>
+            @*</form>*@
+
+            <script type="text/javascript">
+                var messages_form_228 = {
+                    name: "Insert the name",
+                    email: "Insert a valid email",
+                    message: "Insert a message"
+                };
+            </script>
+
+        </div>
+
+
+
+
+    </div>
+}
+
+<div class="glyphicon glyphicon-hand-left" style="color:darkgreen">
+    @Html.ActionLink("Login", "Login", "Site")
+</div>
+
+@if (ViewBag.Message != null)
+{
+    <script type="text/javascript">
+         @*<!--*@
+        window.onload = function () {
+                alert("@ViewBag.Message");
+
+                window.location.href = '@Url.Action("Login", "Site")';
+            }
+         //-->
+    </script>
+}
